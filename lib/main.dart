@@ -202,3 +202,10 @@ class HomePage extends StatelessWidget {
     return Scaffold(
         appBar: AppBar(
             
+            title: Text('Welcome, $username'),
+            actions: [
+        IconButton(
+        icon: Icon(Icons.shopping_cart),
+      onPressed: () => Navigator.pushNamed(context, '/cart'),
+    ),
+
