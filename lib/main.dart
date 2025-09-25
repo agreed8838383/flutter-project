@@ -381,3 +381,24 @@ class ProductDetailPage extends StatelessWidget {
 
     child: Text('Add to cart'),
     ),
+    ),
+    SizedBox(width: 8),
+    OutlinedButton(
+    onPressed: () => Navigator.pushNamed(context, '/cart'),
+    child: Text('Go to cart'),
+    ),
+    ],
+    ),
+    ],
+    ),
+    );
+  }
+}
+
+// -----------------------------
+// Cart Page
+class CartPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
