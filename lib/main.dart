@@ -222,5 +222,29 @@ class HomePage extends StatelessWidget {
         body: Padding(
             padding: const EdgeInsets.all(12.0),
             child: Column(
+                children: [
+                Text('Categories', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          SizedBox(height: 8),
+          SizedBox(
+            height: 110,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: categories.length,
+              separatorBuilder: (_, __) => SizedBox(width: 8),
+              itemBuilder: (ctx, i) {
+                final cat = categories[i];
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/products', arguments: {'category': cat});
+                  },
+                  child: Container(
+                    width: 160,
+                    decoration: BoxDecoration(color: Colors.indigo.shade50, borderRadius: BorderRadius.circular(12)),
+                    child: Center(child: Text(cat, style: TextStyle(fontSize: 18))),
+                  ),
+                );
+              },
+            ),
+          ),
 
 
