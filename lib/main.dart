@@ -358,3 +358,7 @@ class ProductDetailPage extends StatelessWidget {
             padding: EdgeInsets.all(16),
             children: [
             Container(
+          height: 220,
+          decoration: BoxDecoration(color: Colors.indigo.shade100, borderRadius: BorderRadius.circular(12)),
+          child: Center(child: Icon(Icons.image, size: 80)),
+        ),
