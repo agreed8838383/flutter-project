@@ -435,3 +435,15 @@ class CartPage extends StatelessWidget {
                           }
                         },
                     ),
+                          IconButton(
+                            icon: Icon(Icons.add_circle_outline),
+                            onPressed: () {
+                              item.quantity += 1;
+                              cartNotifier.value = List<CartItem>.from(cart);
+                            },
+                          ),
+                        ]),
+                    );
+                  },
+              ),
+              ),
