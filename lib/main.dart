@@ -466,3 +466,43 @@ class CartPage extends StatelessWidget {
               child: Text('Place Order'),
               ),
               ),
+                SizedBox(width: 8),
+                OutlinedButton(
+                  onPressed: clearCart,
+                  child: Text('Clear Cart'),
+                ),
+              ],
+              ),
+              ],
+              ),
+              ),
+                  ],
+              );
+            },
+        ),
+    );
+  }
+}
+// -----------------------------
+// Orders Page
+class OrdersPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar
+          (
+          title: Text('Orders'),
+        ),
+        body: ValueListenableBuilder<List<Order>>(
+            valueListenable: ordersNotifier,
+            builder: (context, orders, _) {
+              if (orders.isEmpty) {
+                return Center(child: Text('No orders yet'));
+              }
+
+              return ListView.separated(
+                  itemCount: orders.length,
+                  separatorBuilder: (_, __) => Divider(),
+                  itemBuilder: (ctx, i) {
+                    final o = orders[i];
+                    return ExpansionTile(
