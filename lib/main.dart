@@ -213,3 +213,8 @@ class HomePage extends StatelessWidget {
     onPressed: () => Navigator.pushNamed(context, '/orders'),
     ),
 
+    IconButton(
+    icon: Icon(Icons.info_outline),
+    onPressed: () => Navigator.pushNamed(context, '/about'),
+    ),
+
