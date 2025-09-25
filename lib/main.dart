@@ -447,3 +447,9 @@ class CartPage extends StatelessWidget {
                   },
               ),
               ),
+              Padding(
+              padding: EdgeInsets.all(12),
+              child: Column(
+              children: [
+              Text('Total: \$${cartTotal().toStringAsFixed(2)}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(height: 8),
