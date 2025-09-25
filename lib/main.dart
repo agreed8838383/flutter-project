@@ -506,3 +506,14 @@ class OrdersPage extends StatelessWidget {
                   itemBuilder: (ctx, i) {
                     final o = orders[i];
                     return ExpansionTile(
+                      leading: Icon(Icons.receipt_long),
+                      title: Text('Order ${o.id}'),
+                      subtitle: Text('${o.date.toLocal()}'),
+                      children: o.items.map((ci) => ListTile(title: Text(ci.product.title), subtitle: Text('x${ci.quantity}'))).toList(),
+                    );
+                  },
+              );
+            },
+        ),
+    );
+  }
