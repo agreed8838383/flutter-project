@@ -191,3 +191,14 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
+// Home Page
+class HomePage extends StatelessWidget {
+  final List<String> categories = ['Clothes', 'Electronics', 'Books', 'Shoes'];
+
+  @override
+  Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final username = args != null ? args['username'] ?? 'Student' : 'Student';
+    return Scaffold(
+        appBar: AppBar(
+            
