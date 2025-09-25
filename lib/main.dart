@@ -527,3 +527,8 @@ class OrdersPage extends StatelessWidget {
   appBar: AppBar(
   title: Text('About'),
   ),
+
+  body: Padding(
+  padding: EdgeInsets.all(16),
+  child: Column(
+  children: [
