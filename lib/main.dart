@@ -157,3 +157,12 @@ class _LoginPageState extends State<LoginPage> {
       setState(() => error = 'Please enter username & password');
       return;
     }
+    // fake login: accept any non-empty
+    Navigator.pushReplacementNamed(context, '/home', arguments: {'username': user});
+  }
+  @override
+  void dispose() {
+    _userCtrl.dispose();
+    _passCtrl.dispose();
+    super.dispose();
+  }
