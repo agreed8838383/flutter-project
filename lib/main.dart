@@ -31,3 +31,53 @@ class Order {
 
   Order({required this.id, required this.items, required this.date});
 }
+final List<Product> kProducts = [
+  Product(
+      id: 'p1',
+      title: 'T-Shirt',
+      description: 'Comfortable cotton T-Shirt',
+      price: 15.0,
+      category: 'Clothes'),
+  Product(
+      id: 'p2',
+      title: 'Sneakers',
+      description: 'Running sneakers',
+      price: 60.0,
+      category: 'Shoes'),
+  Product(
+      id: 'p3',
+      title: 'Headphones',
+      description: 'Wireless headphones',
+      price: 45.0,
+      category: 'Electronics'),
+  Product(
+      id: 'p4',
+      title: 'Novel Book',
+      description: 'Interesting story novel',
+      price: 12.5,
+      category: 'Books'),
+  Product(
+      id: 'p5',
+      title: 'Jacket',
+      description: 'Warm winter jacket',
+      price: 80.0,
+      category: 'Clothes'),
+  Product(
+      id: 'p6',
+      title: 'Smartwatch',
+      description: 'Track steps and notifications',
+      price: 120.0,
+      category: 'Electronics'),
+  Product(
+      id: 'p7',
+      title: 'Sandals',
+      description: 'Comfortable summer sandals',
+      price: 25.0,
+      category: 'Shoes'),
+  Product(
+      id: 'p8',
+      title: 'Notebook',
+      description: 'A5 notebook for notes',
+      price: 5.0,
+      category: 'Books'),
+];
