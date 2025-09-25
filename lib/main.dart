@@ -149,3 +149,11 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _userCtrl = TextEditingController();
   final TextEditingController _passCtrl = TextEditingController();
   String error = '';
+
+  void _login() {
+    final user = _userCtrl.text.trim();
+    final pass = _passCtrl.text;
+    if (user.isEmpty || pass.isEmpty) {
+      setState(() => error = 'Please enter username & password');
+      return;
+    }
