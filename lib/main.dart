@@ -246,5 +246,15 @@ class HomePage extends StatelessWidget {
               },
             ),
           ),
+                  SizedBox(height: 16),
+                  Expanded(
+                    child: ProductsPreview(),
+                  ),
+                ],
+            ),
+        ),
+    );
+  }
+}
 
 
