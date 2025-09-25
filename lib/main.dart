@@ -81,3 +81,7 @@ final List<Product> kProducts = [
       price: 5.0,
       category: 'Books'),
 ];
+// App state: cart & orders using ValueNotifier so widgets can listen
+final ValueNotifier<List<CartItem>> cartNotifier = ValueNotifier<List<CartItem>>([]);
+final ValueNotifier<List<Order>> ordersNotifier = ValueNotifier<List<Order>>([]);
+
