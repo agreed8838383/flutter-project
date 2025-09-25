@@ -414,3 +414,8 @@ class CartPage extends StatelessWidget {
                   children: [
                   Expanded(
                   child: ListView.separated(
+              itemCount: cart.length,
+                  separatorBuilder: (_, __) => Divider(),
+                  itemBuilder: (ctx, i) {
+                    final item = cart[i];
+                    return ListTile(
