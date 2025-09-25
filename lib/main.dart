@@ -330,3 +330,17 @@ class ProductCard extends StatelessWidget {
     final products = category == null ? kProducts : kProducts.where((p) => p.category == category).toList();
 
 
+
+    return Scaffold(
+      appBar: AppBar(title: Text(category == null ? 'Products' : 'Products - $category')),
+      body: GridView.builder(
+        padding: EdgeInsets.all(12),
+        itemCount: products.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, childAspectRatio: 3/4, crossAxisSpacing: 8, mainAxisSpacing: 8),
+        itemBuilder: (ctx, i) {
+          return ProductCard(product: products[i]);
+        },
+      ),
+    );
+    }
+    }
