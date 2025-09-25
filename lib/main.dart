@@ -370,3 +370,8 @@ class ProductDetailPage extends StatelessWidget {
     SizedBox(height: 12),
     Text(product.description),
     SizedBox(height: 16),
+    Row(
+    children: [
+    Expanded(
+    child: ElevatedButton(
+    onPressed: () 
