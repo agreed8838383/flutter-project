@@ -120,3 +120,23 @@ void placeOrder() {
   ordersNotifier.value = List<Order>.from(list);
   clearCart();
 }
+
+class MyStoreApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'My Store',
+      theme: ThemeData(primarySwatch: Colors.indigo),
+      initialRoute: '/login',
+      routes: {
+        '/login': (context) => LoginPage(),
+        '/home': (context) => HomePage(),
+        '/products': (context) => ProductsPage(),
+        '/productDetail': (context) => ProductDetailPage(),
+        '/cart': (context) => CartPage(),
+        '/orders': (context) => OrdersPage(),
+        '/about': (context) => AboutPage(),
+      },
+    );
+  }
+}
