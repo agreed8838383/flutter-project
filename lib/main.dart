@@ -374,4 +374,7 @@ class ProductDetailPage extends StatelessWidget {
     children: [
     Expanded(
     child: ElevatedButton(
-    onPressed: () 
+    onPressed: () {
+    addToCart(product);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Added to cart')));
+    },
