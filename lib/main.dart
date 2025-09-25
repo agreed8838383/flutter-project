@@ -402,3 +402,11 @@ class CartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
+          title: Text('Your Cart'),
+        ),
+        body: ValueListenableBuilder<List<CartItem>>(
+            valueListenable: cartNotifier,
+            builder: (context, cart, _) {
+              if (cart.isEmpty) {
+                return Center(child: Text('Cart is empty'));
+              }
