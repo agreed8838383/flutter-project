@@ -453,3 +453,12 @@ class CartPage extends StatelessWidget {
               children: [
               Text('Total: \$${cartTotal().toStringAsFixed(2)}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(height: 8),
+              Row(
+              children: [
+              Expanded(
+              child: ElevatedButton(
+              onPressed: () {
+              placeOrder();
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Order placed')));
+              Navigator.pushReplacementNamed(context, '/orders');
+              },
