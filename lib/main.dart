@@ -462,3 +462,7 @@ class CartPage extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Order placed')));
               Navigator.pushReplacementNamed(context, '/orders');
               },
+
+              child: Text('Place Order'),
+              ),
+              ),
