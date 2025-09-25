@@ -256,7 +256,7 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-lass ProductsPreview extends StatelessWidget {
+class ProductsPreview extends StatelessWidget {
 @override
 Widget build(BuildContext context) {
   final sample = kProducts.take(4).toList();
@@ -362,7 +362,7 @@ class ProductDetailPage extends StatelessWidget {
           decoration: BoxDecoration(color: Colors.indigo.shade100, borderRadius: BorderRadius.circular(12)),
           child: Center(child: Icon(Icons.image, size: 80)),
         ),
-    ),
+
     SizedBox(height: 12),
     Text(product.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
     SizedBox(height: 8),
@@ -539,3 +539,15 @@ class OrdersPage extends StatelessWidget {
   SizedBox(height: 20),
   Text('Student: YOUR_NAME_HERE'),
   SizedBox(height: 6),
+  Text('Course: Flutter / Mobile Development'),
+  Spacer(),
+  ElevatedButton(
+  onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+  child: Text('Logout'),
+  ),
+  ],
+  ),
+  ),
+  );
+  }
+  }
