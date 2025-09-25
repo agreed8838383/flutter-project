@@ -378,3 +378,6 @@ class ProductDetailPage extends StatelessWidget {
     addToCart(product);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Added to cart')));
     },
+
+    child: Text('Add to cart'),
+    ),
