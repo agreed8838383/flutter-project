@@ -172,3 +172,22 @@ class _LoginPageState extends State<LoginPage> {
       appBar: AppBar(
         title: Text('Login - My Store'),
       ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(controller: _userCtrl, decoration: InputDecoration(labelText: 'Username')),
+            SizedBox(height: 8),
+            TextField(controller: _passCtrl, decoration: InputDecoration(labelText: 'Password'), obscureText: true),
+            SizedBox(height: 12),
+            ElevatedButton(onPressed: _login, child: Text('Login')),
+            SizedBox(height: 8),
+            if (error.isNotEmpty) Text(error, style: TextStyle(color: Colors.red)),
+            Spacer(),
+            Text('This is a demo app for university assignment.', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}
