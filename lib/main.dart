@@ -110,3 +110,13 @@ void clearCart() {
 double cartTotal() {
   return cartNotifier.value.fold(0.0, (sum, item) => sum + item.product.price * item.quantity);
 }
+
+void placeOrder() {
+  final items = cartNotifier.value.map((c) => CartItem(id: c.id, product: c.product, quantity: c.quantity)).toList();
+  if (items.isEmpty) return;
+  final order = Order(id: DateTime.now().millisecondsSinceEpoch.toString(), items: items, date: DateTime.now());
+  final list = ordersNotifier.value;
+  list.insert(0, order);
+  ordersNotifier.value = List<Order>.from(list);
+  clearCart();
+}
