@@ -140,3 +140,8 @@ class MyStoreApp extends StatelessWidget {
     );
   }
 }
+// Login Page (fake, local)
+class LoginPage extends StatefulWidget {
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
