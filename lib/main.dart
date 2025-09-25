@@ -201,11 +201,15 @@ class HomePage extends StatelessWidget {
     final username = args != null ? args['username'] ?? 'Student' : 'Student';
     return Scaffold(
         appBar: AppBar(
-            
+
             title: Text('Welcome, $username'),
             actions: [
         IconButton(
         icon: Icon(Icons.shopping_cart),
       onPressed: () => Navigator.pushNamed(context, '/cart'),
+    ),
+    IconButton(
+    icon: Icon(Icons.list_alt),
+    onPressed: () => Navigator.pushNamed(context, '/orders'),
     ),
 
