@@ -278,7 +278,9 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.pushNamed(context, '/productDetail', arguments: {'product': product}),
+      onTap: () =>
+          Navigator.pushNamed(
+              context, '/productDetail', arguments: {'product': product}),
       child: Card(
         elevation: 3,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -298,14 +300,16 @@ class ProductCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(children: [
-                Text(product.title, style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(product.title,
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 SizedBox(height: 4),
                 Text('\$${product.price.toStringAsFixed(2)}'),
                 SizedBox(height: 6),
                 ElevatedButton(
                   onPressed: () {
                     addToCart(product);
-                    final snack = SnackBar(content: Text('${product.title} added to cart'));
+                    final snack = SnackBar(content: Text('${product
+                        .title} added to cart'));
                     ScaffoldMessenger.of(context).showSnackBar(snack);
                   },
                   child: Text('Add'),
@@ -316,15 +320,13 @@ class ProductCard extends StatelessWidget {
         ),
       ),
     );
-
-// -----------------------------
-// Products Page (by category or all)
+  }
+}
     class ProductsPage extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
     final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     final String? category = args != null ? args['category'] as String? : null;
     final products = category == null ? kProducts : kProducts.where((p) => p.category == category).toList();
-
 
 
