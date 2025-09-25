@@ -272,4 +272,11 @@ Widget build(BuildContext context) {
 }
 }
 
+class ProductCard extends StatelessWidget {
+  final Product product;
+  ProductCard({required this.product});
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector();
+
 
