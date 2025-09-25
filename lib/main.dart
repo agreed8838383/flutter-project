@@ -256,5 +256,20 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+lass ProductsPreview extends StatelessWidget {
+@override
+Widget build(BuildContext context) {
+  final sample = kProducts.take(4).toList();
+  return GridView.builder(
+    itemCount: sample.length,
+    padding: EdgeInsets.zero,
+    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, childAspectRatio: 3/4, crossAxisSpacing: 8, mainAxisSpacing: 8),
+    itemBuilder: (ctx, i) {
+      final p = sample[i];
+      return ProductCard(product: p);
+    },
+  );
+}
+}
 
 
