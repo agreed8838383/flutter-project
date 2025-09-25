@@ -317,4 +317,14 @@ class ProductCard extends StatelessWidget {
       ),
     );
 
+// -----------------------------
+// Products Page (by category or all)
+    class ProductsPage extends StatelessWidget {
+    @override
+    Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final String? category = args != null ? args['category'] as String? : null;
+    final products = category == null ? kProducts : kProducts.where((p) => p.category == category).toList();
+
+
 
