@@ -424,3 +424,9 @@ class CartPage extends StatelessWidget {
                         subtitle: Text('Qty: ${item.quantity}  ·  \$${(item.product.price * item.quantity).toStringAsFixed(2)}'),
                         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             IconButton(
+                        icon: Icon(Icons.remove_circle_outline),
+                        onPressed: () {
+                          if (item.quantity > 1) {
+                            item.quantity -= 1;
+                            cartNotifier.value = List<CartItem>.from(cart);
+                          } 
