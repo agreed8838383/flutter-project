@@ -429,4 +429,9 @@ class CartPage extends StatelessWidget {
                           if (item.quantity > 1) {
                             item.quantity -= 1;
                             cartNotifier.value = List<CartItem>.from(cart);
-                          } 
+                          }
+                          else {
+                            removeFromCart(item.id);
+                          }
+                        },
+                    ),
