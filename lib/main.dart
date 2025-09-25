@@ -410,3 +410,7 @@ class CartPage extends StatelessWidget {
               if (cart.isEmpty) {
                 return Center(child: Text('Cart is empty'));
               }
+              return Column(
+                  children: [
+                  Expanded(
+                  child: ListView.separated(
