@@ -277,6 +277,44 @@ class ProductCard extends StatelessWidget {
   ProductCard({required this.product});
   @override
   Widget build(BuildContext context) {
-    return GestureDetector();
+    return GestureDetector(
+      onTap: () => Navigator.pushNamed(context, '/productDetail', arguments: {'product': product}),
+      child: Card(
+        elevation: 3,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Column(
+          children: [
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.indigo.shade100,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                ),
+                child: Icon(Icons.shopping_bag, size: 48),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(children: [
+                Text(product.title, style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 4),
+                Text('\$${product.price.toStringAsFixed(2)}'),
+                SizedBox(height: 6),
+                ElevatedButton(
+                  onPressed: () {
+                    addToCart(product);
+                    final snack = SnackBar(content: Text('${product.title} added to cart'));
+                    ScaffoldMessenger.of(context).showSnackBar(snack);
+                  },
+                  child: Text('Add'),
+                )
+              ]),
+            ),
+          ],
+        ),
+      ),
+    );
 
 
