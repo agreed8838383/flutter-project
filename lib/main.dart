@@ -532,3 +532,10 @@ class OrdersPage extends StatelessWidget {
   padding: EdgeInsets.all(16),
   child: Column(
   children: [
+
+  Text('My Store App (Demo)', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+  SizedBox(height: 12),
+  Text('This is a single-file Flutter demo app made for a university assignment. It contains basic e-commerce features: products, cart, orders and simple navigation.'),
+  SizedBox(height: 20),
+  Text('Student: YOUR_NAME_HERE'),
+  SizedBox(height: 6),
