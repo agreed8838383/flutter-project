@@ -419,3 +419,8 @@ class CartPage extends StatelessWidget {
                   itemBuilder: (ctx, i) {
                     final item = cart[i];
                     return ListTile(
+                        leading: CircleAvatar(child: Icon(Icons.shopping_bag)),
+                        title: Text(item.product.title),
+                        subtitle: Text('Qty: ${item.quantity}  ·  \$${(item.product.price * item.quantity).toStringAsFixed(2)}'),
+                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                            IconButton(
