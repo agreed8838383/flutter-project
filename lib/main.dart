@@ -23,3 +23,11 @@ class CartItem {
 
   CartItem({required this.id, required this.product, this.quantity = 1});
 }
+
+class Order {
+  final String id;
+  final List<CartItem> items;
+  final DateTime date;
+
+  Order({required this.id, required this.items, required this.date});
+}
