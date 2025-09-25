@@ -166,3 +166,9 @@ class _LoginPageState extends State<LoginPage> {
     _passCtrl.dispose();
     super.dispose();
   }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Login - My Store'),
+      ),
