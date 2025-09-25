@@ -352,3 +352,9 @@ class ProductDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     final Product product = args['product'] as Product;
+    return Scaffold(
+        appBar: AppBar(title: Text(product.title)),
+        body: ListView(
+            padding: EdgeInsets.all(16),
+            children: [
+            Container(
