@@ -217,4 +217,10 @@ class HomePage extends StatelessWidget {
     icon: Icon(Icons.info_outline),
     onPressed: () => Navigator.pushNamed(context, '/about'),
     ),
+            ],
+        ),
+        body: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+
 
