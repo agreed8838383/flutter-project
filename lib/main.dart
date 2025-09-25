@@ -517,3 +517,13 @@ class OrdersPage extends StatelessWidget {
         ),
     );
   }
+
+// -----------------------------
+// About Page
+  class AboutPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+  return Scaffold(
+  appBar: AppBar(
+  title: Text('About'),
+  ),
