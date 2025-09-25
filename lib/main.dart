@@ -85,3 +85,28 @@ final List<Product> kProducts = [
 final ValueNotifier<List<CartItem>> cartNotifier = ValueNotifier<List<CartItem>>([]);
 final ValueNotifier<List<Order>> ordersNotifier = ValueNotifier<List<Order>>([]);
 
+
+// Helper functions
+void addToCart(Product product) {
+  final list = cartNotifier.value;
+  final index = list.indexWhere((c) => c.product.id == product.id);
+  if (index >= 0) {
+    list[index].quantity += 1;
+  } else {
+    list.add(CartItem(id: DateTime.now().millisecondsSinceEpoch.toString(), product: product));
+  }
+  cartNotifier.value = List<CartItem>.from(list);
+}
+
+void removeFromCart(String cartItemId) {
+  final list = cartNotifier.value.where((c) => c.id != cartItemId).toList();
+  cartNotifier.value = list;
+}
+
+void clearCart() {
+  cartNotifier.value = [];
+}
+
+double cartTotal() {
+  return cartNotifier.value.fold(0.0, (sum, item) => sum + item.product.price * item.quantity);
+}
